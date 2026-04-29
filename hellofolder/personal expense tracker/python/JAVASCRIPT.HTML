@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+<form id="myForm">
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<p id="error" style="color:red;"></p>
+
+<script>
+    // Get form element
+    const form = document.getElementById("myForm");
+
+    // Attach event listener
+    form.addEventListener("submit", function(event) {
+        // Prevent form from submitting
+        event.preventDefault();
+
+        // Get input values
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const error = document.getElementById("error");
+
+        // Clear previous error
+        error.textContent = "";
+
+        // Validation logic
+        if (name === "") {
+            error.textContent = "Name is required!";
+            return;
+        }
+
+        if (!validateEmail(email)) {
+            error.textContent = "Enter a valid email!";
+            return;
+        }
+
+        // If validation passes
+        alert("Form submitted successfully!");
+        form.submit(); // optional: submit after validation
+    });
+
+    // Email validation function
+    function validateEmail(email) {
+        const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        return pattern.test(email);
+    }
+</script>
+
+</body>
+</html>

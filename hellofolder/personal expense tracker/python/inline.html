@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All CSS in One File</title>
+
+    <!-- Simulated External CSS (normally in styles.css) -->
+    <style>
+        /* External CSS */
+        body {
+            background-color: lightgray;
+        }
+
+        h1 {
+            color: purple;
+        }
+
+        p {
+            color: orange;
+        }
+    </style>
+
+    <!-- Internal CSS -->
+    <style>
+        h1 {
+            color: red;
+            text-align: center;
+        }
+
+        p {
+            color: blue;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Hello CSS Methods</h1>
+
+<p>This paragraph uses internal + external CSS.</p>
+
+<!-- Inline CSS -->
+<p style="color: green; font-size: 20px;">
+    This paragraph uses inline CSS.
+</p>
+
+</body>
+</html>

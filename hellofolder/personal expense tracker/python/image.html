@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Map Navigation</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+        img {
+            max-width: 600px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Website Navigation Using Image Map</h2>
+<p>Click different regions of the image to navigate:</p>
+
+<!-- Image with map -->
+<img src="https://via.placeholder.com/600x400" usemap="#navmap" alt="Navigation Map">
+
+<!-- Image Map Definition -->
+<map name="navmap">
+    <!-- Rectangle area -->
+    <area shape="rect" coords="0,0,200,200" href="home.html" alt="Home">
+
+    <!-- Circle area -->
+    <area shape="circle" coords="300,200,80" href="about.html" alt="About">
+
+    <!-- Polygon area -->
+    <area shape="poly" coords="400,50,550,50,550,200,400,200" href="contact.html" alt="Contact">
+</map>
+
+</body>
+</html>

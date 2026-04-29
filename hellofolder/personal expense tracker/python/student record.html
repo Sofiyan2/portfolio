@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Record Form</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        form {
+            width: 400px;
+            margin: auto;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Student Record Form</h2>
+
+<form id="studentForm">
+    <label>Student Name:</label>
+    <input type="text" id="name">
+
+    <label>Roll Number:</label>
+    <input type="text" id="roll">
+
+    <label>Email:</label>
+    <input type="text" id="email">
+
+    <label>Course:</label>
+    <select id="course">
+        <option value="">--Select Course--</option>
+        <option>BCA</option>
+        <option>BBA</option>
+        <option>BSc</option>
+        <option>MCA</option>
+    </select>
+
+    <label>Gender:</label><br>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<p id="error" class="error"></p>
+
+<script>
+    const form = document.getElementById("studentForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let name = document.getElementById("name").value.trim();
+        let roll = document.getElementById("roll").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let course = document.getElementById("course").value;
+        let gender = document.querySelector('input[name="gender"]:checked');
+        let error = document.getElementById("error");
+
+        error.textContent = "";
+
+        if (name === "") {
+            error.textContent = "Name is required!";
+            return;
+        }
+
+        if (roll === "") {
+            error.textContent = "Roll number is required!";
+            return;
+        }
+
+        if (!validateEmail(email)) {
+            error.textContent = "Enter a valid email!";
+            return;
+        }
+
+        if (course === "") {
+            error.textContent = "Please select a course!";
+            return;
+        }
+
+        if (!gender) {
+            error.textContent = "Please select gender!";
+            return;
+        }
+
+        alert("Student record saved successfully!");
+        form.reset();
+    });
+
+    function validateEmail(email) {
+        let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        return pattern.test(email);
+    }
+</script>
+
+</body>
+</html>
